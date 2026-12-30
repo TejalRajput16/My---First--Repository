@@ -1,0 +1,58 @@
+1. Introduction to Git & GitHub
+• Git: A free, open-source Version Control System (VCS) installed locally on your computer to track code history and help teams collaborate without overwriting files.
+• GitHub: A cloud website (github.com) used to store, manage, and showcase your Git projects online.
+• Repository (Repo): A project folder containing all your code files and their version history.
+• Local vs. Remote: "Local" refers to your personal computer/laptop, and "Remote" refers to GitHub.
+2. GitHub & Local Setup
+• Sign up on GitHub using a permanent personal email address.
+• Create a repository on GitHub using the "New" button, choose Public or Private visibility, and optionally add a README.md file (written in Markdown or basic HTML) to describe the project.
+• Install Visual Studio Code (code editor) and Git Bash (for Windows) or use Terminal (for Mac/Linux).
+• git --version : Verify that Git is installed on your system.
+• git config --global user.name "Your Name" : Set your global Git username.
+• git config --global user.email "youremail@example.com" : Set your global Git email (use the same email as your GitHub account).
+• git config --list : Check your saved Git configuration settings.
+3. Basic Terminal Commands
+• cd <folder_name> : Change directory (move into a folder).
+• cd .. : Move back out to the parent folder.
+• mkdir <folder_name> : Make a new folder/directory.
+• ls : List visible files and folders.
+• ls -a : List all files, including hidden ones (such as the .git folder).
+• clear : Clear the terminal screen.
+4. Core Git Workflow (Cloning an Existing Repo)
+• git clone <https_link> : Download a copy of a GitHub repository onto your local computer.
+• git status : Check the current state of files in your repository.
+• The 4 File Statuses:
+	1. Untracked: New files that Git is not tracking yet.
+	2. Modified: Existing tracked files that have been edited.
+	3. Staged: Files that have been added and are ready to be committed.
+	4. Unmodified: Files with no changes since the last commit.
+• git add <file_name> : Move a specific file into the staging area.
+• git add . : Move all new and modified files into the staging area at once.
+• git commit -m "Meaningful message" : Save a permanent snapshot/record of your staged changes to local history.
+• git push origin main : Upload your local commits to the main branch on GitHub (origin).
+5. Starting a Project Locally (git init)
+• git init : Initialize a brand-new, empty Git repository inside a local project folder.
+• git remote add origin <https_link> : Link your local repository to an empty repository created on GitHub.
+• git remote -v : Verify the connected remote repository URL.
+• git branch -M main : Rename the default branch from "master" to "main".
+• git push -u origin main : Push your code to GitHub and set upstream tracking so future pushes only require typing "git push".
+6. Branches & Pull Requests
+• Branches allow multiple developers to work on separate features or bug fixes independently without disturbing the main codebase.
+• git branch : View all local branches and see which branch you are currently on.
+• git checkout <branch_name> : Switch to another existing branch.
+• git checkout -b <new_branch_name> : Create a new branch and switch to it immediately.
+• git branch -d <branch_name> : Delete a branch (you must switch to a different branch before deleting it).
+• git diff <branch_name> : Compare code differences between your current branch and another branch.
+• git merge <branch_name> : Merge changes from another branch into your current branch locally.
+• Pull Request (PR): A GitHub feature used to notify team members about changes pushed to a branch so senior developers can review and merge them into the main branch.
+• git pull origin main : Fetch and download the latest updates from GitHub down to your local computer.
+7. Merge Conflicts & Undoing Changes
+• Merge Conflict: Happens when two branches edit the exact same line in the same file. You must manually resolve it by choosing to keep the Current Change, Incoming Change, or Both Changes, then run "git add" and "git commit".
+• git reset <file_name> (or git reset) : Unstage files that were added with "git add" but not yet committed.
+• git reset HEAD~1 : Undo the most recent commit (HEAD points to your latest commit).
+• git log : View the full commit history and unique commit hashes (press "q" to exit).
+• git reset <commit_hash> : Undo multiple commits by resetting back to a specific older commit hash.
+• git reset --hard <commit_hash> : Reset to an older commit and completely delete the newer code changes from your editor as well.
+8. Forking Repositories
+• Fork: Creating a personal copy of someone else's repository on your own GitHub account.
+• Open-Source Contribution Workflow: Fork the original repo on GitHub -> Clone your fork locally -> Make useful changes -> Push changes to your fork -> Open a Pull Request to the original repository.
